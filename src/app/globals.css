@@ -1,0 +1,158 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Roobert font */
+@font-face {
+  font-family: "Roobert";
+  src: url("/fonts/roobert/Roobert-Regular.woff2") format("woff2"),
+    url("/fonts/roobert/Roobert-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roobert";
+  src: url("/fonts/roobert/Roobert-Medium.woff2") format("woff2"),
+    url("/fonts/roobert/Roobert-Medium.woff") format("woff");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roobert";
+  src: url("/fonts/roobert/Roobert-SemiBold.woff2") format("woff2"),
+    url("/fonts/roobert/Roobert-SemiBold.woff") format("woff");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roobert";
+  src: url("/fonts/roobert/Roobert-Bold.woff2") format("woff2"),
+    url("/fonts/roobert/Roobert-Bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Marr Sans Condensed font */
+@font-face {
+  font-family: "Marr Sans Condensed";
+  src: url("/fonts/MarrSansCondensed/MarrSansCondensed-Semibold-Web.woff2")
+      format("woff2"),
+    url("/fonts/MarrSansCondensed/MarrSansCondensed-Semibold-Web.woff")
+      format("woff");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Marr Sans Condensed";
+  src: url("/fonts/MarrSansCondensed/MarrSansCondensed-SemiboldItalic-Web.woff2")
+      format("woff2"),
+    url("/fonts/MarrSansCondensed/MarrSansCondensed-SemiboldItalic-Web.woff")
+      format("woff");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+@theme inline {
+  --font-sans: "Roobert", system-ui, sans-serif;
+  --font-display: "Marr Sans Condensed", system-ui, sans-serif;
+  --color-navy: #000D1F;
+  --color-rever-blue: #1790FF;
+  --color-rever-green: #9DE9C0;
+  --color-rever-red: #ef4444;
+  --color-rever-amber: #f59e0b;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: #000D1F;
+  --foreground: #f0f0f0;
+  --card: rgba(255, 255, 255, 0.05);
+  --card-foreground: #f0f0f0;
+  --popover: #0a1628;
+  --popover-foreground: #f0f0f0;
+  --primary: #1790FF;
+  --primary-foreground: #ffffff;
+  --secondary: rgba(255, 255, 255, 0.08);
+  --secondary-foreground: #f0f0f0;
+  --muted: rgba(255, 255, 255, 0.06);
+  --muted-foreground: rgba(255, 255, 255, 0.45);
+  --accent: rgba(23, 144, 255, 0.15);
+  --accent-foreground: #1790FF;
+  --destructive: #ef4444;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.1);
+  --ring: #1790FF;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+/* Pulse animations for submissions */
+@keyframes card-pulse-green {
+  0% {
+    box-shadow: 0 0 0 0 rgba(157, 233, 192, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(157, 233, 192, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(157, 233, 192, 0);
+  }
+}
+
+@keyframes card-pulse-red {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(239, 68, 68, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+.animate-card-pulse-green {
+  animation: card-pulse-green 1.5s ease-out;
+}
+
+.animate-card-pulse-red {
+  animation: card-pulse-red 1.5s ease-out;
+}

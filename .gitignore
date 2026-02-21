@@ -1,0 +1,4 @@
+.DS_Store
+mock/
+docs/db-*
+todo.todo
